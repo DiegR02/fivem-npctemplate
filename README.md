@@ -1,50 +1,88 @@
-# FivemNPCTemplate
-A FiveM Non Playable Character (NPC) generator template. + Animations and weapons 
+# fivem-npc-template
 
-    -- dict= the animation dictionary that you want to use
-    -- anim= the animation that you want to display
-    -- List of animation dictionaries and animations: https://github.com/criminalist/Animations-list-GTA5-Fivem/blob/master/anim-list.txt
-    Sit = {
-        dict = '',
-        anim = ''
-    }
+A reusable Lua starter template for building NPC-related resources on [FiveM](https://fivem.net/) game servers.
 
-    Citizen.CreateThread(function()
+---
 
-        -- GetHashKey("") is used to get the NPC model
-        -- List of NPC models: https://docs.fivem.net/docs/game-references/ped-models/
-        local hash = GetHashKey("mp_m_shopkeep_01")
-    
-        -- Here, you load the NPC model
-        while not HasModelLoaded(hash) do
-        RequestModel(hash)
-        Wait(20)
-        end
-    
-        -- CreatePed() will create the NPC.
-        -- You will need to add again the NPC model
-        -- Also, you have to declare the coordinates (X, Y, Z) including the rotation (where the npc looks)
-        ped = CreatePed("PED_TYPE_CIVFEMALE", "mp_m_shopkeep_01", 1134.21, -982.39, 45.42, 277.47, false, true)
-    
-        -- If 'true', the NPC wont´t react to any event
-        SetBlockingOfNonTemporaryEvents(ped, true)
-    
-        -- If 'true', the NPC wont´t move
-        FreezeEntityPosition(ped, true)
-    
-        -- If 'true', the NPC will be invunerable to damage
-        SetEntityInvincible(ped, true)
-    
-        -- GiveWeaponToPed() is used to give a weapon to any NPC model
-        -- GiveWeaponToPed( ped, "Model of the weapon that you want to use" , 0, true, true )
-        -- List of weapon models: https://wiki.rage.mp/index.php?title=Weapons
-        GiveWeaponToPed(ped, 0x3AABBBAA , 0, true, true)
-    
-        -- loadDict() is used to load the animations that you selected before
-        loadDict(Sit.dict)
-    
-        -- TaskPlayAnim() is used to display the animation selected before
-        TaskPlayAnim(ped, Sit.dict, Sit.anim, 8.0, -8, -1, 1, 0, false, false, false)
-    end)
-    
-Everytime you need to add a new NPC, you only have to repeat the same code with the new changes that you want
+## Overview
+
+This repository provides a clean, opinionated starting point for FiveM resource development focused on NPC scripting. Clone it, rename the resource, and build on top of the scaffolding instead of starting from scratch every time.
+
+It is maintained as a personal learning and portfolio project and is **not intended for production use without further validation**.
+
+---
+
+## Tech Stack
+
+| Layer | Detail |
+|---|---|
+| Language | Lua |
+| Platform | FiveM (CitizenFX) |
+| Project type | Game server resource / Starter template |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- A running [FiveM server](https://docs.fivem.net/docs/server-manual/setting-up-a-server/) (txAdmin or bare metal).
+- Basic familiarity with Lua and the FiveM native API.
+
+### Installation
+
+1. Clone or download this repository into your server's `resources` folder:
+   ```bash
+   git clone https://github.com/DiegR02/fivem-npc-template.git resources/npc-template
+   ```
+2. Rename the resource folder and update the `fxmanifest.lua` `name` field to match your project.
+3. Add the resource to your `server.cfg`:
+   ```
+   ensure npc-template
+   ```
+4. Restart the server or run `refresh` followed by `ensure npc-template` in the server console.
+
+> **Note:** Review all source files before enabling the resource. Adjust paths, dependencies, and configuration values to suit your server setup.
+
+---
+
+## Usage
+
+After installation, the template exposes a minimal NPC scaffold. Typical customisation points:
+
+- **`client/main.lua`** – client-side NPC spawn and interaction logic.
+- **`server/main.lua`** – server-side event handlers and data persistence hooks.
+- **`shared/config.lua`** – shared configuration table (model hashes, spawn coords, behaviour flags).
+
+Replace placeholder values in `shared/config.lua` with your own NPC definitions and extend the event handlers as needed.
+
+---
+
+## Project Status
+
+| Field | Value |
+|---|---|
+| Category | Template |
+| Priority | Low |
+| Portfolio status | Reusable starter |
+| Quality signals | Has license |
+
+This project is positioned as a **learning and practice resource**. Contributions, issues, and forks are welcome, but no production support SLA is implied.
+
+---
+
+## Topics
+
+`fivem` · `lua` · `npc` · `npctemplate` · `game-server-resource` · `starter-template` · `template` · `learning-project`
+
+---
+
+## Repository Maintenance
+
+This repository has been reviewed for naming consistency, metadata completeness, and documentation quality as part of a portfolio refresh.
+
+---
+
+## License
+
+See [LICENSE](LICENSE) for details.
